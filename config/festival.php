@@ -9,6 +9,12 @@ return [
     'venue' => 'Lokasi akan diumumkan',
     'instagram' => '@dugongcosplayfest',
 
+    // Email panitia yang boleh membuka dashboard peserta, dipisah koma di STAFF_EMAILS.
+    'staff_emails' => array_values(array_filter(array_map(
+        fn (string $email) => strtolower(trim($email)),
+        explode(',', (string) env('STAFF_EMAILS', '')),
+    ))),
+
     'schedule' => [
         ['time' => '09.00', 'title' => 'Registrasi Ulang & Check-in', 'description' => 'Tunjukkan kode tiket di meja registrasi.'],
         ['time' => '10.00', 'title' => 'Pembukaan', 'description' => 'Sambutan panitia dan pembukaan festival.'],

@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { Dugong, Waves } from '@/components/dugong/ocean';
+import { useRegistrationChanges } from '@/hooks/use-registration-changes';
 import FestivalLayout from '@/layouts/festival-layout';
 import { awards, categories, festival, schedule } from '@/lib/festival';
 import { about, registration, schedule as schedulePage } from '@/routes';
@@ -9,6 +10,8 @@ type Props = {
 };
 
 export default function Welcome({ totalRegistered }: Props) {
+    useRegistrationChanges(() => router.reload({ only: ['totalRegistered'] }));
+
     const stats = [
         { value: totalRegistered, label: 'Peserta terdaftar' },
         { value: categories.length, label: 'Kategori lomba' },
