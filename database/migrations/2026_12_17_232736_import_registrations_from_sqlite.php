@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 return new class extends Migration
 {
     /** A failed statement would abort a Postgres transaction, so the import manages its own. */
-    public bool $withinTransaction = false;
+    public $withinTransaction = false;
 
     public function up(): void
     {
