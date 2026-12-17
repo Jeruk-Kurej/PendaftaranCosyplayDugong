@@ -114,7 +114,9 @@ jobs:
             set -e
             cd "$APP_PATH"
 
-            git pull --ff-only origin main
+            # Tidak memakai pull --ff-only supaya deploy tetap jalan kalau riwayat main pernah ditulis ulang.
+            git fetch origin main
+            git reset --hard origin/main
 
             # Ekstrak ke folder sementara lalu tukar, supaya vendor/ tidak kosong lama-lama.
             rm -rf .release && mkdir .release
