@@ -7,10 +7,9 @@ test('guests are redirected to the login page', function () {
     $response->assertRedirect(route('login'));
 });
 
-test('authenticated users can visit the dashboard', function () {
-    $user = User::factory()->create();
-    $this->actingAs($user);
+test('staff can visit the dashboard', function () {
+    config(['festival.staff_emails' => ['panitia@example.com']]);
+    $this->actingAs(User::factory()->create(['email' => 'panitia@example.com']));
 
-    $response = $this->get(route('dashboard'));
-    $response->assertOk();
+    $this->get(route('dashboard'))->assertOk();
 });

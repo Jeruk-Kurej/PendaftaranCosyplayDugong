@@ -1,4 +1,4 @@
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, usePage } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { redirect as googleRedirect } from '@/actions/App/Http/Controllers/Auth/GoogleLoginController';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
@@ -18,11 +19,31 @@ type Props = {
 };
 
 export default function Login({ status, canResetPassword }: Props) {
+    const { supabase } = usePage().props;
+
     return (
         <>
             <Head title="Log in" />
 
             <PasskeyVerify />
+
+            {supabase !== null && (
+                <div className="grid gap-4">
+                    <Button asChild variant="outline" className="w-full">
+                        <a
+                            href={googleRedirect().url}
+                            data-test="google-login-button"
+                        >
+                            Masuk dengan Google
+                        </a>
+                    </Button>
+                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                        <span className="h-px flex-1 bg-border" />
+                        atau dengan email
+                        <span className="h-px flex-1 bg-border" />
+                    </div>
+                </div>
+            )}
 
             <Form
                 {...store.form()}
@@ -32,6 +53,7 @@ export default function Login({ status, canResetPassword }: Props) {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-6">
+                            <InputError message={errors.google} />
                             <div className="grid gap-2">
                                 <Label htmlFor="email">Email address</Label>
                                 <Input

@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Auth\GoogleLoginController;
 use App\Http\Controllers\FestivalController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\StaffRegistrationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [FestivalController::class, 'home'])->name('home');
@@ -14,8 +16,13 @@ Route::get('/daftar', [RegistrationController::class, 'create'])->name('registra
 Route::post('/daftar', [RegistrationController::class, 'store'])->name('registration.store');
 Route::get('/tiket/{registration}', [RegistrationController::class, 'success'])->name('registration.success');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+Route::get('/masuk/google', [GoogleLoginController::class, 'redirect'])->middleware('guest')->name('google.redirect');
+Route::get('/masuk/google/callback', [GoogleLoginController::class, 'callback'])->name('google.callback');
+
+Route::middleware(['auth', 'verified', 'staff'])->group(function () {
+    Route::get('dashboard', [StaffRegistrationController::class, 'index'])->name('dashboard');
+    Route::put('dashboard/peserta/{registration}', [StaffRegistrationController::class, 'update'])->name('dashboard.registrations.update');
+    Route::delete('dashboard/peserta/{registration}', [StaffRegistrationController::class, 'destroy'])->name('dashboard.registrations.destroy');
 });
 
 require __DIR__.'/settings.php';
