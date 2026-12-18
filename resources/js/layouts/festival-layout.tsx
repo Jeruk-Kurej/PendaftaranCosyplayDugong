@@ -2,7 +2,15 @@ import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { OceanPage } from '@/components/dugong/ocean';
 import { festival } from '@/lib/festival';
-import { about, faq, gallery, home, registration, schedule } from '@/routes';
+import {
+    about,
+    faq,
+    gallery,
+    home,
+    panel,
+    registration,
+    schedule,
+} from '@/routes';
 
 const navItems = [
     { label: 'Tentang', href: about() },
@@ -31,6 +39,12 @@ export default function FestivalLayout({ children }: { children: ReactNode }) {
                             {item.label}
                         </Link>
                     ))}
+                    <Link
+                        href={panel()}
+                        className="rounded-full border border-white/30 px-3 py-1.5 text-white/90 transition hover:bg-white/10 hover:text-white"
+                    >
+                        Masuk Panitia
+                    </Link>
                     <Link
                         href={registration()}
                         className="ml-2 rounded-full bg-gradient-to-r from-teal-300 to-sky-400 px-4 py-2 font-bold text-slate-900 shadow-lg shadow-teal-400/20 transition hover:scale-105"
